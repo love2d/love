@@ -3598,6 +3598,9 @@ void Graphics::createSyncObjects()
 
 void Graphics::cleanup()
 {
+	if (device != VK_NULL_HANDLE)
+		vkDeviceWaitIdle(device);
+
 	for (auto &cleanUpFns : cleanUpFunctions)
 		for (auto &cleanUpFn : cleanUpFns)
 			cleanUpFn();
