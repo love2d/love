@@ -517,7 +517,7 @@ jobs:
         exit 1
 
   iOS-Simulator:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -533,7 +533,7 @@ jobs:
         mv apple-dependencies/shared platform/xcode
     - name: Build
       run:
-        xcodebuild -project platform/xcode/love.xcodeproj -scheme love-ios -configuration Release -destination 'platform=iOS Simulator,name=iPhone 15'
+        xcodebuild -project platform/xcode/love.xcodeproj -scheme love-ios -configuration Release -destination 'platform=iOS Simulator,name=iPhone 17'
 
   Android:
     runs-on: ubuntu-latest
