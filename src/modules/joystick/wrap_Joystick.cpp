@@ -234,7 +234,7 @@ int w_Joystick_isGamepadDown(lua_State *L)
 	bool istable = lua_istable(L, 2);
 	int num = istable ? (int) luax_objlen(L, 2) : (lua_gettop(L) - 1);
 
-	if (num == 0)
+	if (num == 0 && !istable)
 		luaL_checkstring(L, 2);
 
 	std::vector<Joystick::GamepadButton> buttons;
