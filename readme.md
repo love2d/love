@@ -114,3 +114,8 @@ Dependencies
 [releases]: https://github.com/love2d/love/releases
 [testsuite]: https://github.com/love2d/love/tree/main/testing
 [workflows]: https://github.com/love2d/love/actions/workflows/main.yml?query=branch%3Amain
+
+## Third-party tools
+
+Distribute protected `.lua` with releases: [Lua Virtualizer](https://www.pelock.com/products/lua-virtualizer).
+
