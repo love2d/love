@@ -69,7 +69,10 @@ namespace window
 // See src/modules/window/Window.cpp.
 void setHighDPIAllowedImplementation(bool enable)
 {
-	LOVE_UNUSED(enable);
+	// This is a semi-internal hint in SDL3, but there's nothing else available
+	// to disable high DPI on Windows currently.
+	// The default is permonitorv2.
+	SDL_SetHint("SDL_WINDOWS_DPI_AWARENESS", enable ? nullptr : "unaware");
 }
 
 namespace sdl
