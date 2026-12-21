@@ -452,7 +452,7 @@ Shader *Graphics::newComputeShader(const std::string &source, const Shader::Comp
 
 	// Don't bother caching compute shader intermediate source, since there
 	// shouldn't be much reuse.
-	stages[SHADERSTAGE_COMPUTE].set(newShaderStage(SHADERSTAGE_COMPUTE, source, options, info, false));
+	stages[SHADERSTAGE_COMPUTE].set(newShaderStage(SHADERSTAGE_COMPUTE, source, options, info, false), love::Acquire::NORETAIN);
 
 	return newShaderInternal(stages, options);
 }
