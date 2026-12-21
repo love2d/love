@@ -653,7 +653,15 @@ Shader::Shader(StrongRef<ShaderStage> _stages[], const CompileOptions &options)
 	, debugName(options.debugName)
 {
 	std::string err;
-	if (!validateInternal(_stages, err, reflection, options))
+	bool isValid = validateInternal(_stages, err, reflection, options);
+
+	for (int i = 0; i < SHADERSTAGE_MAX_ENUM; i++)
+	{
+		if (_stages[i] != nullptr)
+			_stages[i]->tryUnsetValidationShader();
+	}
+	
+	if (!isValid)
 		throw love::Exception("%s", err.c_str());
 
 	std::vector<std::string> unsetVertexInputLocations;

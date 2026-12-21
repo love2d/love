@@ -69,6 +69,8 @@ public:
 	const std::string &getSource() const { return source; }
 	const std::string &getWarnings() const { return warnings; }
 	glslang::TShader *getGLSLangValidationShader() const { return glslangValidationShader; }
+	bool getIsCached() const { return !cacheKey.empty(); }
+	void tryUnsetValidationShader();
 
 	static bool getConstant(const char *in, ShaderStageType &out);
 	static bool getConstant(ShaderStageType in, const char *&out);

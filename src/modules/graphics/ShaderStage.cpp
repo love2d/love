@@ -74,6 +74,15 @@ ShaderStage::ShaderStage(Graphics */*gfx*/, ShaderStageType stage, const std::st
 	glslangValidationShader = glslangShader;
 }
 
+void ShaderStage::tryUnsetValidationShader()
+{
+	if (glslangValidationShader && !getIsCached())
+	{
+		delete glslangValidationShader;
+		glslangValidationShader = nullptr;
+	}
+}
+
 ShaderStage::~ShaderStage()
 {
 	if (!cacheKey.empty())
@@ -83,7 +92,8 @@ ShaderStage::~ShaderStage()
 			gfx->cleanupCachedShaderStage(stageType, cacheKey);
 	}
 
-	delete glslangValidationShader;
+	if (glslangValidationShader)
+		delete glslangValidationShader;
 }
 
 bool ShaderStage::getConstant(const char *in, ShaderStageType &out)
