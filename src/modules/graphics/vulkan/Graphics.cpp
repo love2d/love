@@ -717,7 +717,7 @@ bool Graphics::setMode(void *context, const BackbufferSettings &settings)
 		readbackCallbacks.clear();
 		readbackCallbacks.resize(MAX_FRAMES_IN_FLIGHT);
 
-		createSurface();
+		createSurface(true);
 
 		if (createBaseObjects)
 		{
@@ -2076,11 +2076,11 @@ void Graphics::initVMA()
 		throw love::Exception("Failed to create Vulkan VMA allocator: %s", Vulkan::getErrorString(result));
 }
 
-void Graphics::createSurface()
+void Graphics::createSurface(bool allowError)
 {
 	auto window = Module::getInstance<love::window::Window>(M_WINDOW);
 	const void *handle = window->getHandle();
-	if (!SDL_Vulkan_CreateSurface((SDL_Window*)handle, instance, nullptr, &surface))
+	if (!SDL_Vulkan_CreateSurface((SDL_Window*)handle, instance, nullptr, &surface) && allowError)
 		throw love::Exception("Failed to create Vulkan window surface: %s", SDL_GetError());
 }
 
@@ -2095,7 +2095,11 @@ void Graphics::cleanupSurface()
 
 SwapChainSupportDetails Graphics::querySwapChainSupport(VkPhysicalDevice device)
 {
-	SwapChainSupportDetails details;
+	SwapChainSupportDetails details = {};
+
+	// Surface can be null if it was lost and failed to recreate (e.g. while minimized on Android).
+	if (device == VK_NULL_HANDLE || surface == VK_NULL_HANDLE)
+		return details;
 
 	vkGetPhysicalDeviceSurfaceCapabilitiesKHR(device, surface, &details.capabilities);
 
@@ -3709,7 +3713,11 @@ void Graphics::recreateSwapChain()
 	if ((swapChainRequestFlags & SWAP_CHAIN_REQUEST_RECREATE_SURFACE) != 0)
 	{
 		cleanupSurface();
-		createSurface();
+
+		// Disallow errors when creating the surface. If it fails it'll
+		// gracefully fall back to the fake swap chain until one can be created.
+		// This is needed on Android where minimizing can prevent surface creation.
+		createSurface(false);
 	}
 
 	createSwapChain();

@@ -338,7 +338,7 @@ private:
 	void createLogicalDevice();
 	void createPipelineCache();
 	void initVMA();
-	void createSurface();
+	void createSurface(bool allowError);
 	void cleanupSurface();
 	SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device);
 	VkSurfaceFormatKHR chooseSwapSurfaceFormat(const std::vector<VkSurfaceFormatKHR> &availableFormats);
