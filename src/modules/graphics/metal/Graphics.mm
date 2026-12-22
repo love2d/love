@@ -1571,11 +1571,19 @@ void Graphics::endPass(bool presenting)
 
 	auto &rts = states.back().renderTargets;
 	love::graphics::Texture *depthstencil = rts.depthStencil.texture.get();
+	bool isbackbuffer = rts.getFirstTarget().texture.get() == nullptr;
+
+	// The MSAA backbuffer pass resolves without storing the multisample
+	// texture, so a later pass can't reload its contents. Store it as well
+	// when we're not presenting.
+	if (!presenting && isbackbuffer
+		&& attachmentStoreActions.color[0] == MTLStoreActionMultisampleResolve)
+		attachmentStoreActions.color[0] = MTLStoreActionStoreAndMultisampleResolve;
 
 	// Discard the depth/stencil buffer if we're using an internal cached one,
 	// or if we're presenting the backbuffer to the display.
 	if ((depthstencil == nullptr && (rts.temporaryRTFlags & (TEMPORARY_RT_DEPTH | TEMPORARY_RT_STENCIL)) != 0)
-		|| (presenting && !rts.getFirstTarget().texture.get()))
+		|| (presenting && isbackbuffer))
 	{
 		attachmentStoreActions.depth = MTLStoreActionDontCare;
 		attachmentStoreActions.stencil = MTLStoreActionDontCare;
