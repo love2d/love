@@ -640,7 +640,17 @@ void Graphics::present(void *screenshotCallbackdata)
 	}
 #endif
 
-	if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR || result == VK_ERROR_SURFACE_LOST_KHR
+#ifdef LOVE_ANDROID
+	// On Android, creating a swapchain with VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR
+	// when the display is rotated (e.g. landscape) causes vkQueuePresentKHR to
+	// return VK_SUBOPTIMAL_KHR on every frame. Recreating the swapchain does not
+	// resolve it and stalls every frame.
+	bool recreateOnSuboptimal = false;
+#else
+	bool recreateOnSuboptimal = result == VK_SUBOPTIMAL_KHR;
+#endif
+
+	if (result == VK_ERROR_OUT_OF_DATE_KHR || recreateOnSuboptimal || result == VK_ERROR_SURFACE_LOST_KHR
 		|| swapChainRequestFlags != SWAP_CHAIN_REQUEST_KEEP)
 	{
 		swapChainRequestFlags |= SWAP_CHAIN_REQUEST_RECREATE;
@@ -648,7 +658,7 @@ void Graphics::present(void *screenshotCallbackdata)
 			swapChainRequestFlags |= SWAP_CHAIN_REQUEST_RECREATE_SURFACE;
 		recreateSwapChain();
 	}
-	else if (result != VK_SUCCESS)
+	else if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
 		throw love::Exception("Failed to present Vulkan swap chain image: %s", Vulkan::getErrorString(result));
 
 	for (love::graphics::StreamBuffer *buffer : batchedDrawState.vb)
