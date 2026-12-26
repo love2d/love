@@ -3085,7 +3085,7 @@ VkSampler Graphics::createSampler(const SamplerState &samplerState)
 	bool clampone = samplerState.wrapU == SamplerState::WRAP_CLAMP_ONE
 		|| samplerState.wrapV == SamplerState::WRAP_CLAMP_ONE
 		|| samplerState.wrapW == SamplerState::WRAP_CLAMP_ONE;
-	samplerInfo.borderColor = clampone ? VK_BORDER_COLOR_INT_OPAQUE_WHITE : VK_BORDER_COLOR_INT_OPAQUE_BLACK;
+	samplerInfo.borderColor = clampone ? VK_BORDER_COLOR_FLOAT_OPAQUE_WHITE : VK_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK;
 
 	samplerInfo.unnormalizedCoordinates = VK_FALSE;
 	if (samplerState.depthSampleMode.hasValue)
