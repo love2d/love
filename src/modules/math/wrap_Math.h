@@ -32,7 +32,7 @@ namespace math
 
 extern "C" LOVE_EXPORT int luaopen_love_math(lua_State *L);
 
-} // random
+} // math
 } // love
 
 #endif // LOVE_MATH_WRAP_MATH_H
