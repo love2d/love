@@ -1,9 +1,10 @@
+
 R"luastring"--(
 -- DO NOT REMOVE THE ABOVE LINE. It is used to load this file as a C++ string.
 -- There is a matching delimiter at the bottom of the file.
 
 --[[
-Copyright (c) 2006-2024 LOVE Development Team
+Copyright (c) 2006-present LOVE Development Team
 
 This software is provided 'as-is', without any express or implied
 warranty.  In no event will the authors be held liable for any damages
